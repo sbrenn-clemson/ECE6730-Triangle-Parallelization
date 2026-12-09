@@ -1,12 +1,13 @@
-Triangle Parallelization Final Project for ECE 6730 Intro to Parallel Programming
+# Triangle Parallelization Final Project 
+## ECE 6730 Intro to Parallel Programming
 
 The main program is in main_simd.c, compiled for both seqential and SIMD paths. 
 
-Compile with:
+### Compile with:
     SIMD:    gcc -O3 -march=native -mprefer-vector-width=512 main_simd.c -o main_simd -fopenmp -lm
     Scalar:  gcc -O3 -march=native -DUSE_SCALAR main_simd.c -o main_scalar -fopenmp -lm
 
-Run with:
+### Run with:
     SIMD:    OMP_NUM_THREADS=64 OMP_PROC_BIND=close OMP_PLACES=cores ./main_simd [object file] [rot X] [rot Y] [rot Z]
     Scalar:  ./main_sscalar [object file] [rot X] [rot Y] [rot Z]
 
